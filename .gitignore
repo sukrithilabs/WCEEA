@@ -1,0 +1,32 @@
+# Local Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Configuration and local application state
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+*.log
+
+# Student kit, run outputs and generated attachments
+/student_kit/
+/student_kit.zip
+/results/
+/local-results*/
+/ocr-s02*/
+/work/
+/outputs/
+**/attachments/
+**/result.json
+**/graph-trace.json
+*.xlsx
+*.pdf
+*.zip

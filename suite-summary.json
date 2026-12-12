@@ -1,0 +1,189 @@
+[
+  {
+    "case": "S01",
+    "engine": "langgraph",
+    "messages": 6,
+    "checked": 6,
+    "passed": 6,
+    "invoices": 0,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 0
+  },
+  {
+    "case": "S02",
+    "engine": "langgraph",
+    "messages": 6,
+    "checked": 6,
+    "passed": 6,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 1,
+    "emails": 4
+  },
+  {
+    "case": "S03",
+    "engine": "langgraph",
+    "messages": 3,
+    "checked": 3,
+    "passed": 3,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 0,
+    "emails": 3
+  },
+  {
+    "case": "S04",
+    "engine": "langgraph",
+    "messages": 2,
+    "checked": 2,
+    "passed": 2,
+    "invoices": 0,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 0
+  },
+  {
+    "case": "S05",
+    "engine": "langgraph",
+    "messages": 4,
+    "checked": 5,
+    "passed": 5,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 0,
+    "emails": 4
+  },
+  {
+    "case": "S06",
+    "engine": "langgraph",
+    "messages": 4,
+    "checked": 4,
+    "passed": 4,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 0,
+    "emails": 3
+  },
+  {
+    "case": "S07",
+    "engine": "langgraph",
+    "messages": 4,
+    "checked": 4,
+    "passed": 4,
+    "invoices": 1,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 1
+  },
+  {
+    "case": "S08",
+    "engine": "langgraph",
+    "messages": 3,
+    "checked": 3,
+    "passed": 3,
+    "invoices": 1,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 1
+  },
+  {
+    "case": "S09",
+    "engine": "langgraph",
+    "messages": 5,
+    "checked": 5,
+    "passed": 5,
+    "invoices": 1,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 1
+  },
+  {
+    "case": "S10",
+    "engine": "langgraph",
+    "messages": 4,
+    "checked": 4,
+    "passed": 4,
+    "invoices": 1,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 1
+  },
+  {
+    "case": "S11",
+    "engine": "langgraph",
+    "messages": 4,
+    "checked": 4,
+    "passed": 4,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 0,
+    "emails": 3
+  },
+  {
+    "case": "S12",
+    "engine": "langgraph",
+    "messages": 3,
+    "checked": 3,
+    "passed": 3,
+    "invoices": 0,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 0
+  },
+  {
+    "case": "TC1",
+    "engine": "langgraph",
+    "messages": 7,
+    "checked": 0,
+    "passed": 0,
+    "invoices": 0,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 0
+  },
+  {
+    "case": "TC2",
+    "engine": "langgraph",
+    "messages": 8,
+    "checked": 0,
+    "passed": 0,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 0,
+    "emails": 4
+  },
+  {
+    "case": "TC3",
+    "engine": "langgraph",
+    "messages": 5,
+    "checked": 0,
+    "passed": 0,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 0,
+    "emails": 3
+  },
+  {
+    "case": "TC4",
+    "engine": "langgraph",
+    "messages": 6,
+    "checked": 0,
+    "passed": 0,
+    "invoices": 1,
+    "receipts": 1,
+    "credit_notes": 1,
+    "emails": 4
+  },
+  {
+    "case": "TC5",
+    "engine": "langgraph",
+    "messages": 6,
+    "checked": 0,
+    "passed": 0,
+    "invoices": 1,
+    "receipts": 0,
+    "credit_notes": 0,
+    "emails": 1
+  }
+]

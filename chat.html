@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cendana Academy Course Enquiries</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,sans-serif;color:#152f2b;background:#eef4f1}
+body{margin:0;padding:clamp(14px,4vw,44px)}
+main{max-width:760px;margin:auto;background:white;border:1px solid #cbdcd6;border-radius:20px;overflow:hidden}
+header{background:#17483f;color:#fff;padding:20px clamp(16px,4vw,32px)}
+h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0}
+header p{margin:3px 0 0;color:#e1f1e9}
+header a{color:#fff}
+form{display:grid;gap:10px;padding:20px clamp(16px,4vw,32px)}
+input,textarea,button{font:inherit;border:1px solid #829e96;border-radius:9px;padding:9px 12px}
+input{max-width:240px}
+textarea{resize:vertical;min-height:74px}
+button{justify-self:start;background:#17483f;color:white;border-color:#17483f;cursor:pointer;font-weight:650}
+button:disabled{opacity:.65;cursor:wait}
+#chat{display:grid;gap:12px;padding:20px clamp(16px,4vw,32px);background:#f4f8f6;min-height:160px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 15px;border-radius:14px;max-width:93%;background:white;border:1px solid #d3e1db}
+article.you{justify-self:end;background:#dff1e6}
+article strong{display:block;margin-bottom:3px}
+#error{color:#a11d20;margin:0}
+#error:empty{display:none}
+</style>
+<main>
+<header><h1>Cendana Academy</h1><p>Course enquiries · Local demo</p><p><a href="/admin/report">Staff report</a></p></header>
+<section id="chat" role="log" aria-label="Conversation"></section>
+<form id="form">
+<label for="phone">Demo WhatsApp number</label>
+<input id="phone" type="tel" value="+6591100101" maxlength="16" required>
+<label for="message">Message</label>
+<textarea id="message" maxlength="2000" placeholder="What is the dental assistant course about?"></textarea>
+<label for="image">Demo payment screenshot (optional)</label>
+<input id="image" type="file" accept="image/jpeg,image/png">
+<button>Send message</button>
+<p id="error" role="alert"></p>
+</form>
+</main>
+<script>
+const chat = document.querySelector('#chat');
+const form = document.querySelector('#form');
+const phone = document.querySelector('#phone');
+const input = document.querySelector('#message');
+const attachment = document.querySelector('#image');
+const button = form.querySelector('button');
+const error = document.querySelector('#error');
+
+function addMessage(sender, message, outgoing) {
+  const bubble = document.createElement('article');
+  const name = document.createElement('strong');
+  name.textContent = sender;
+  if (outgoing) bubble.className = 'you';
+  const download = !outgoing && message.match(/\n\nDownload the invoice workbook: (\/invoice\/[a-f0-9]{32})\nView simulated email: \1\/email$/);
+  const receipt = !outgoing && message.match(/\n\nDownload receipt workbook: (\/receipt\/[a-f0-9]{32})\nView enrolment emails: \1\/emails(?=\n\n|$)/);
+  const creditNote = !outgoing && message.match(/\n\nDownload credit note workbook: (\/credit-note\/[a-f0-9]{32})\nView credit note email: \1\/email(?=\n\n|$)/);
+  if (download) {
+    const link = document.createElement('a');
+    link.href = download[1];
+    link.textContent = 'Download invoice workbook';
+    const mail = document.createElement('a');
+    mail.href = download[1] + '/email';
+    mail.textContent = 'View simulated email';
+    bubble.append(name, document.createTextNode(message.slice(0, download.index) + '\n\n'),
+                  link, document.createTextNode('\n'), mail);
+  } else if (receipt || creditNote) {
+    const documentLink = receipt || creditNote;
+    const workbook = document.createElement('a');
+    workbook.href = documentLink[1];
+    workbook.textContent = receipt ? 'Download receipt workbook' : 'Download credit note workbook';
+    const mail = document.createElement('a');
+    mail.href = documentLink[1] + (receipt ? '/emails' : '/email');
+    mail.textContent = receipt ? 'View enrolment emails' : 'View credit note email';
+    bubble.append(name, document.createTextNode(message.slice(0, documentLink.index) + '\n\n'),
+                  workbook, document.createTextNode('\n'), mail,
+                  document.createTextNode(message.slice(documentLink.index + documentLink[0].length)));
+  } else {
+    bubble.append(name, document.createTextNode(message));
+  }
+  chat.append(bubble);
+}
+
+phone.addEventListener('change', () => chat.replaceChildren());
+function encodeImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',', 2)[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const message = input.value.trim();
+  const file = attachment.files[0];
+  error.textContent = '';
+  button.disabled = true;
+  phone.disabled = true;
+  try {
+    if (!message && !file) throw new Error('Enter a message or select a demo screenshot.');
+    if (file && file.size > 3 * 1024 * 1024) throw new Error('Use a screenshot up to 3 MB.');
+    const image = file ? await encodeImage(file) : undefined;
+    const response = await fetch('/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({phone: phone.value.trim(), message, image}),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    const label = file ? (message ? message + '\n[Image attached]' : '[Image attached]') : message;
+    addMessage('You', label.replace(/^Demo payment transcription:[\s\S]*$/i, '[Demo payment transcription submitted]'), true);
+    addMessage('Cendana Academy', result.reply, false);
+    input.value = '';
+    attachment.value = '';
+  } catch (problem) {
+    error.textContent = problem.message || 'The message could not be sent.';
+  } finally {
+    phone.disabled = false;
+    button.disabled = false;
+    input.focus();
+  }
+});
+</script>
+</html>

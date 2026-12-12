@@ -1,0 +1,2 @@
+# Version verified with the assessment replay
+langgraph==1.3.2
